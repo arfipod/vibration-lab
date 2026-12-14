@@ -1,1 +1,1 @@
-# vibraci-n-lab
+# vibration-lab
