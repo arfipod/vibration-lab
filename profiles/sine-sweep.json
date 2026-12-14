@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Illustrative low-level sine sweep; not validated for hardware",
+  "mode": "sine_sweep",
+  "frequency_start_hz": 10,
+  "frequency_end_hz": 150,
+  "sweep_type": "logarithmic",
+  "acceleration_peak_g": 0.05,
+  "duration_s": 234.4,
+  "ramp_in_s": 5,
+  "ramp_out_s": 5,
+  "requires_validated_envelope": true
+}
