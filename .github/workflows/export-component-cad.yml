@@ -1,0 +1,65 @@
+name: Export component CAD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-component-cad.yml'
+      - 'mechanical/components/xh_m542/xh_m542.py'
+      - 'mechanical/components/xh_m542/requirements.txt'
+      - 'mechanical/components/dayton_nd91/import_cad.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: component-cad-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CAD dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1 libegl1 libglx-mesa0 fonts-dejavu-core
+          python -m pip install -r mechanical/components/xh_m542/requirements.txt
+      - name: Regenerate and validate amplifier
+        run: |
+          xvfb-run -a python mechanical/components/xh_m542/xh_m542.py --render
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("mechanical/components/xh_m542")
+          r = json.loads((p / "validation.json").read_text())
+          assert r["step_all_solids_valid"]
+          assert r["step_bbox"] == [79.0, 54.0, 16.0]
+          assert r["step_solid_count"] == 229
+          for name in ("XH-M542_V3_refined.stp", "XH-M542_V3_refined.stl", "XH-M542_V3_refined_isometric.png"):
+              assert (p / name).stat().st_size > 0
+          PY
+      - name: Publish amplifier reference files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mechanical/components/xh_m542/XH-M542_V3_refined.stp mechanical/components/xh_m542/XH-M542_V3_refined.stl mechanical/components/xh_m542/XH-M542_V3_refined_isometric.png mechanical/components/xh_m542/validation.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Export validated XH-M542 reference geometry"
+            git push origin HEAD:main
+          fi
+      - name: Import original Dayton CAD
+        run: python mechanical/components/dayton_nd91/import_cad.py
+      - name: Publish verified manufacturer files
+        run: |
+          git add -f mechanical/components/dayton_nd91/vendor/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add SHA-256 verified Dayton ND91 manufacturer CAD"
+            git push origin HEAD:main
+          fi
