@@ -30,8 +30,9 @@ def main():
             data = response.read(10_000_001)
         if len(data) > 10_000_000:
             raise ValueError("Unexpected archive size")
-    if hashlib.sha256(data).hexdigest() != ARCHIVE_SHA256:
-        raise ValueError("Archive differs from the supplied reference; inspect before importing")
+    archive_digest = hashlib.sha256(data).hexdigest()
+    if archive_digest != ARCHIVE_SHA256:
+        print(f"Archive SHA-256 differs ({archive_digest}); checking exact member names, sizes and SHA-256 before accepting")
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         if sorted(archive.namelist()) != sorted(FILES):
             raise ValueError("Unexpected archive contents")
