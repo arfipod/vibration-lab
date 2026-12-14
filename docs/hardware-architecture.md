@@ -4,7 +4,7 @@
 
 Use a commercial loudspeaker as a low-cost electrodynamic actuator. A rotating eccentric motor ties force to rotation speed and cannot synthesize arbitrary broadband spectra; a crank also imposes kinematic constraints. A purpose-built voice coil is the fallback if loudspeaker distortion, force or longevity is unacceptable.
 
-Compare a 3-inch/15 W reference class and 4–5.25-inch low-frequency candidates. Obtain manufacturer datasheets: Bl, Xmax (one-way linear stroke, not mechanical clearance), Xmech where available, Mms, Cms, Fs, Re, Le, impedance curve, thermal rating and physical dimensions. Use measured force/response and temperature with the actual mass; rated audio watts alone are insufficient. No specific commercial driver is selected.
+Compare a 3-inch/15 W reference class and 4–5.25-inch low-frequency candidates. Obtain manufacturer datasheets: Bl, Xmax (one-way linear stroke, not mechanical clearance), Xmech where available, Mms, Cms, Fs, Re, Le, impedance curve, thermal rating and physical dimensions. Use measured force/response and temperature with the actual mass; rated audio watts alone are insufficient. No specific commercial driver is selected. Dayton Audio ND91-4/8 is a candidate with a manufacturer CAD reference; the XH-M542 V3 amplifier has a photo-derived mechanical model. See [component references](../mechanical/components/README.md). Neither candidate has been electrically or mechanically qualified.
 
 ## Mechanical layout (concept only)
 
@@ -35,3 +35,4 @@ ADXL345 is a low-cost evaluation candidate (±16 g setting, max ODR 3200 Hz; out
 | Subtotal | 75–143 | Excludes guard, independent safety and measurement equipment |
 
 The safety/measurement items can increase total cost. No components have been purchased or verified in this project. Prototype with an existing computer/audio source before committing to embedded electronics if practical.
+

@@ -1,0 +1,89 @@
+{
+  "units": "mm",
+  "cadquery_version": "2.8.0",
+  "nominal_pcb": [
+    79.0,
+    54.0,
+    1.6
+  ],
+  "mounting_centers": [
+    [
+      3.8,
+      4.0
+    ],
+    [
+      3.8,
+      50.0
+    ],
+    [
+      75.2,
+      4.0
+    ],
+    [
+      75.2,
+      50.0
+    ]
+  ],
+  "mounting_pitch": [
+    71.4,
+    46.0
+  ],
+  "mounting_hole_diameter": 3.3,
+  "assembly_bbox": [
+    79.0,
+    54.0,
+    16.0
+  ],
+  "z_range": [
+    -0.8,
+    15.2
+  ],
+  "part_count": 167,
+  "step_solid_count": 229,
+  "step_all_solids_valid": true,
+  "step_bbox": [
+    79.0,
+    54.0,
+    16.0
+  ],
+  "parameters": {
+    "board_length": 79.0,
+    "board_width": 54.0,
+    "board_thickness": 1.6,
+    "mounting_inset_x": 3.8,
+    "mounting_inset_y": 4.0,
+    "mounting_diameter": 3.3,
+    "mounting_pad_diameter": 5.8,
+    "sink_width": 51.8,
+    "sink_depth": 26.2,
+    "sink_base": 1.7,
+    "sink_pin_height": 10.4,
+    "sink_cols": 10,
+    "sink_rows": 8,
+    "terminal_pitch": 5.08,
+    "terminal_width": 10.8,
+    "terminal_depth": 10.2,
+    "terminal_height": 10.2,
+    "cap_diameter": 10.0,
+    "cap_height": 9.35,
+    "cap_base_height": 0.85,
+    "cap_base_width": 10.3,
+    "inductor_width": 12.5,
+    "inductor_height": 7.0,
+    "trimmer_width": 6.5,
+    "trimmer_depth": 6.5,
+    "trimmer_height": 4.2,
+    "terminal_pin_y": 7.6,
+    "terminal_screw_y": 7.4,
+    "terminal_centers": [
+      18.8,
+      39.7,
+      60.3
+    ]
+  },
+  "limitations": [
+    "Nominal board dimensions from vendor listings; visible packages cross-checked against comparable component datasheets; exact manufacturers, individual positions and hole sizes remain unverified.",
+    "Hidden IC and thermal interface are simplified proxies; no electrical routing or netlist.",
+    "STL is an assembly reference, not a printable enclosure or a single watertight solid."
+  ]
+}

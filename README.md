@@ -2,7 +2,7 @@
 
 A low-cost, single-axis electrodynamic vibration test bench for small electronic assemblies, sensors, connectors and mechanical fixtures, designed for desktop FDM manufacturing and quantitative closed-loop control.
 
-**Status: research and requirements baseline (2026-12-14). No prototype, calibrated capability, firmware or production CAD exists yet.** This is a pre-compliance research instrument, not certified qualification equipment.
+**Status: research and requirements baseline (2026-12-14). No prototype, calibrated capability, firmware or production CAD exists yet. Candidate component CAD reference sources have been added.** This is a pre-compliance research instrument, not certified qualification equipment.
 
 ## Intended capabilities
 
@@ -31,6 +31,10 @@ The architecture is based on a modified commercial loudspeaker (voice-coil actua
 
 See [AGENTS.md](AGENTS.md) for development conventions.
 
+## Mechanical component references
+
+See [mechanical/components](mechanical/components/README.md) for the refined XH-M542 V3 parametric amplifier model and the Dayton Audio ND91-4/8 manufacturer CAD import procedure. These are packaging references, not verified component selections.
+
 ## Research basis
 
 Ho, Kumar and Harris, *Reconfigurable mechanical vibrations laboratory kit*, arXiv:2110.04668v2 (2022), [paper](https://arxiv.org/abs/2110.04668), [archive](https://doi.org/10.5281/zenodo.5888554), [upstream repository](https://github.com/harrislab-brown/Vibrations-Demo). The original is an educational shaker; this project proposes closed-loop quantitative extensions. Upstream files are not vendored.
@@ -38,3 +42,4 @@ Ho, Kumar and Harris, *Reconfigurable mechanical vibrations laboratory kit*, arX
 ## Safety
 
 Do not energize an unguarded or uncharacterized assembly. Provide independent power interruption, travel limits, temperature/current protection, watchdogs, and secure DUT retention. No automatic restart after faults. Start at a reduced level and never treat calculated or published results as this machine's safe capability.
+
